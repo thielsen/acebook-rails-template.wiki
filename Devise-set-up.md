@@ -1,30 +1,32 @@
-Add gemfile with devise gem
+_Note that these instructions only work if you have not yet created a User model or any databases._
 
-```
-gem 'devise'
-bundle install
-```
+Add the devise gem to your Gemfile:
 
-Run in the command line:
-```
-rails g devise:install
-```
+`gem 'devise'`
 
-Update the following file: `config/environments/development.rb` and add this line: `config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }` on line three.
+Then in the command line run: 
 
-Update the following file: `app/views/layouts/application.html.erb`
-With the following ruby html before the `yield` tag:
-```
-<% if notice %>
+`bundle install
+rails g devise:install`
+
+
+Open up the following file: `config/environments/development.rb` and add this line on line three: `config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }`
+
+Update the following file: `app/views/layouts/application.html.erb` with the following code before the `yield` tag:
+
+`<% if notice %>
   <p class="alert alert-success"><%= notice %></p>
 <% end %>
 <% if alert %>
   <p class="alert alert-danger"><%= alert %></p>
-<% end %>
-```
+<% end %>`
 
-run `rails g devise user` (user or other scope/model in the command line.  Followed by `rails db:create` if you need to create your database, else `rails db:migrate`.  Also run `rails db:migrate RAILS_ENV=test` to create your test database.
-Run Rspec to make sure it works and run your server http://localhost:3000/users/sign_up and create a user account.
+In the command line run (user = scope/model)
+`rails g devise user
+
+And then if you need to create your database run: `rails db:create` or else `rails db:migrate`.  Run `rails db:migrate RAILS_ENV=test` to create your test database.
+
+To check everything works run your server http://localhost:3000/users/sign_up and create a user account and run RSpec to make sure your tests are passing.
 
 Add a nav bar as follows to the `app/views/layouts/application.html.erb`  file before the prior `if notice` statement:
 
@@ -41,5 +43,24 @@ Add a nav bar as follows to the `app/views/layouts/application.html.erb`  file b
    </p>
 ```
 
+In the command line run (user = scope/model):
+```
+rails generate devise:views users
+rails generate devise:controllers users
+```
+
+Within the controllers methods will be commented out.  You can uncomment these as required.
+
 In class Post include the statement: `belongs_to :users` 
+
 In class User include the statement: `has_many :posts`
+
+In `app/controller/application_controller.rb`, below the `protect_from_forgery` statement add `before_action :authenticate_user!` 
+
+In `config/routes.rb` add a statement to define the root: `root to: 'posts#index'` (or whatever route applies)
+
+Replace `devise_for :users` and add the following:
+ 
+`devise_for :users, controllers: {
+       sessions: 'users/sessions'
+     }`
