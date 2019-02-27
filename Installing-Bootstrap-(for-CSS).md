@@ -21,8 +21,7 @@ Open ```app/assets/javascripts/application.js```. Update it so that the require 
 ```
 
 **Styling with Bootstrap**
-[TBC]
-
+https://hackernoon.com/using-bootstrap-in-rails-5-969cbe423926
 
 (With thanks to https://medium.freecodecamp.org/add-bootstrap-to-your-ruby-on-rails-project-8d76d70d0e3b)
 
