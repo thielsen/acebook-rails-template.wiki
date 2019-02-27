@@ -7,4 +7,23 @@ The following are required in your ```Gemfile```
 gem 'bootstrap'
 gem 'jquery-rails'
 ```
+Then:
+* Rename app/assets/stylesheets/application.css to application.scss.
+* Open the file and remove all the ```*= require```, and ```*= require_tree``` statements.
+* Insert ```@import "bootstrap";``` in the file on its own line.
+
+Open ```app/assets/javascripts/application.js```. Update it so that the require section at the bottom of the file includes the following:
+```
+//= require jquery3
+//= require popper
+//= require bootstrap
+//= require_tree .
+```
+
+**Styling with Bootstrap**
+[TBC]
+
+
+(With thanks to https://medium.freecodecamp.org/add-bootstrap-to-your-ruby-on-rails-project-8d76d70d0e3b)
+
 
