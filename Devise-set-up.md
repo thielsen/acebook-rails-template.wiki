@@ -2,7 +2,9 @@ _Note that these instructions only work if you have not yet created a User model
 
 Add the devise gem to your Gemfile:
 
-`gem 'devise'`
+```
+gem 'devise'
+```
 
 Then in the command line run: 
 
@@ -25,7 +27,9 @@ Update the following file: `app/views/layouts/application.html.erb` with the fol
 ```
 
 In the command line run (user = scope/model)
-`rails g devise user`
+```
+rails g devise user
+```
 
 And then if you need to create your database run: `rails db:create` or else `rails db:migrate`.  Run `rails db:migrate RAILS_ENV=test` to create your test database.
 
@@ -67,6 +71,8 @@ In `config/routes.rb` add a statement to define the root: `root to: 'posts#index
 
 Replace `devise_for :users` and add the following:
  
-```devise_for :users, controllers: {
+```
+devise_for :users, controllers: {
        sessions: 'users/sessions'
-     }```
+     }
+```
