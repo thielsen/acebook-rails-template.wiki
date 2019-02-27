@@ -79,3 +79,37 @@ devise_for :users, controllers: {
        sessions: 'users/sessions'
      }
 ```
+
+**How to configure custom form fields**
+
+To configure custom form fields within sign in, open config/initializers/devise.rb and find `config.scoped_views`, set it to true and uncomment the line.  Update the migration file within db to include the following lines alongside the already generated lines for email and password.
+
+```
+t.string :first_name,         null: false, default: ""
+t.string :last_name,          null: false, default: ""
+```
+
+Within the same file, after the already generated add_index lines, include:
+
+```
+add_index :users, :first_name, unique: false
+add_index :users, :last_name, unique: false
+```
+
+Within views/users/registrations/new.html.erb add in the form fields:
+
+```
+  <div class="field">
+    <%= f.label :first_name %><br />
+    <%= f.text_field :first_name, autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :last_name %><br />
+    <%= f.text_field :last_name, autofocus: true %>
+  </div>
+```
+
+**How to link your new form fields to the database**
+
+
