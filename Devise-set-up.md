@@ -6,9 +6,10 @@ Add the devise gem to your Gemfile:
 
 Then in the command line run: 
 
-```bundle install
-rails g devise:install```
-
+```
+bundle install
+rails g devise:install
+```
 
 Open up the following file: `config/environments/development.rb` and add this line on line three: `config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }`
 
@@ -49,7 +50,10 @@ rails generate devise:views users
 rails generate devise:controllers users
 ```
 
-Within the controllers methods will be commented out.  You can uncomment these as required with the exception of `frozen_string_literal: true` which should remain as is.
+Within the controllers methods will be commented out.  Leave the following lines as comments:
+- `frozen_string_literal: true`;
+- any GET / POST type statements that sit above the methods; and
+- any descriptive sentences which sometimes explain how a method works.
 
 In class Post include the statement: `belongs_to :users` 
 
