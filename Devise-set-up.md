@@ -6,23 +6,23 @@ Add the devise gem to your Gemfile:
 
 Then in the command line run: 
 
-`bundle install
-rails g devise:install`
+```bundle install
+rails g devise:install```
 
 
 Open up the following file: `config/environments/development.rb` and add this line on line three: `config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }`
 
 Update the following file: `app/views/layouts/application.html.erb` with the following code before the `yield` tag:
 
-`<% if notice %>
+```<% if notice %>
   <p class="alert alert-success"><%= notice %></p>
 <% end %>
 <% if alert %>
   <p class="alert alert-danger"><%= alert %></p>
-<% end %>`
+<% end %>```
 
 In the command line run (user = scope/model)
-`rails g devise user
+`rails g devise user`
 
 And then if you need to create your database run: `rails db:create` or else `rails db:migrate`.  Run `rails db:migrate RAILS_ENV=test` to create your test database.
 
@@ -61,6 +61,6 @@ In `config/routes.rb` add a statement to define the root: `root to: 'posts#index
 
 Replace `devise_for :users` and add the following:
  
-`devise_for :users, controllers: {
+```devise_for :users, controllers: {
        sessions: 'users/sessions'
-     }`
+     }```
