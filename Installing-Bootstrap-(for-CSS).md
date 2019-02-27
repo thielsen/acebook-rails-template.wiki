@@ -19,6 +19,7 @@ Open ```app/assets/javascripts/application.js```. Update it so that the require 
 //= require bootstrap
 //= require_tree .
 ```
+When you run your server, it will have basic styling provided by Bootstrap. This can then be edited.
 
 **Styling with Bootstrap**
 https://hackernoon.com/using-bootstrap-in-rails-5-969cbe423926
