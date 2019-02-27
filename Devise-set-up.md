@@ -13,7 +13,10 @@ bundle install
 rails g devise:install
 ```
 
-Open up the following file: `config/environments/development.rb` and add this line on line three: `config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }`
+Open up the following file: `config/environments/development.rb` and add this line on line three: 
+```
+config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
+```
 
 Update the following file: `app/views/layouts/application.html.erb` with the following code before the `yield` tag:
 
