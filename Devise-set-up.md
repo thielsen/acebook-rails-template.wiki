@@ -15,12 +15,14 @@ Open up the following file: `config/environments/development.rb` and add this li
 
 Update the following file: `app/views/layouts/application.html.erb` with the following code before the `yield` tag:
 
-```<% if notice %>
+```
+<% if notice %>
   <p class="alert alert-success"><%= notice %></p>
 <% end %>
 <% if alert %>
   <p class="alert alert-danger"><%= alert %></p>
-<% end %>```
+<% end %>
+```
 
 In the command line run (user = scope/model)
 `rails g devise user`
