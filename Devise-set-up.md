@@ -112,4 +112,13 @@ Within views/users/registrations/new.html.erb add in the form fields:
 
 **How to link your new form fields to the database**
 
+The forms must be passed through the Devise parameter sanitizer. In ```application_controller.rb``` make sure you have the following:
+```
+before_action :configure_permitted_parameters, if: :devise_controller?
+  before_action :authenticate_user!
+  protected
 
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:first_name, :last_name])
+  end
+```
