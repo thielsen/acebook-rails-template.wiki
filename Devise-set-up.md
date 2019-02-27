@@ -49,7 +49,7 @@ rails generate devise:views users
 rails generate devise:controllers users
 ```
 
-Within the controllers methods will be commented out.  You can uncomment these as required.
+Within the controllers methods will be commented out.  You can uncomment these as required with the exception of `frozen_string_literal: true` which should remain as is.
 
 In class Post include the statement: `belongs_to :users` 
 
