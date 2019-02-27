@@ -24,6 +24,8 @@ When you run your server, it will have basic styling provided by Bootstrap. This
 **Styling with Bootstrap**
 https://hackernoon.com/using-bootstrap-in-rails-5-969cbe423926
 
+If you are using an external theme (or parts of an external theme) make sure you copy all required JS files to ```app/assets/javascripts/```
+
 (With thanks to https://medium.freecodecamp.org/add-bootstrap-to-your-ruby-on-rails-project-8d76d70d0e3b)
 
 
