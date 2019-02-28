@@ -38,7 +38,7 @@ Go to **'views/post'** and edit the form as first line below to included _multip
 
 Go to **'controllers/posts_controller.rb'** and edit the params in the method 'create' to include the image params:
 ```
-Post.create({user_id: current_user.id, message: params[:post][:message], image: params[:post][:image]})
+Post.create(user_id: current_user.id, message: params[:post][:message], image: params[:post][:image])
 ```
 _or in the post_params method (if applies)_
 ```
