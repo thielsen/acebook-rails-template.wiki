@@ -64,3 +64,8 @@ If you do not want to force the existence of a picture in your post, you can hid
 ```
 
 #### Restart the server and try it!
+
+Resources:<br>
+<a href="https://github.com/ImageMagick/ImageMagick"> - ImageMagick Github</a><br>
+<a href="https://www.youtube.com/watch?v=9BJY-4VNCvs"> - Paperclip YT tutorial</a><br>
+<a href="https://github.com/thoughtbot/paperclip"> - Paperclip Github</a><br>
